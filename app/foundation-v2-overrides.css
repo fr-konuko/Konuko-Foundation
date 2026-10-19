@@ -262,6 +262,10 @@
   font-size: 1.12rem;
   font-weight: 600;
 }
+.program-card .icon-chip {
+  background: transparent;
+}
+
 .full-story-text {
   color: var(--muted);
   font-size: 1rem;
