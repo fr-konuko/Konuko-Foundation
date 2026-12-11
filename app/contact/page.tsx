@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/SiteIcon'
 import { ContactForm } from '@/components/ContactForm'
 import CTA from '@/components/CTA'
 import { PageHero } from '@/components/PageHero'
@@ -38,24 +39,24 @@ export default async function ContactPage() {
           <aside>
             <h2>Contact Information</h2>
             <div className="contact-card">
-              ✉️ <div><b>Email</b><span>{email}</span></div>
+              <SiteIcon name="email" /><div><b>Email</b><span>{email && <a href={`mailto:${email}`}>{email}</a>}</span></div>
             </div>
             {phone && (
               <div className="contact-card">
-                📞 <div><b>Phone</b><span>{phone}</span></div>
+                <SiteIcon name="phone" /><div><b>Phone</b><span><a href={`tel:${phone}`}>{phone}</a></span></div>
               </div>
             )}
-            <div className="contact-card">📍 <div><b>Address</b><span>Rongo, Kenya</span></div></div>
+            <div className="contact-card"><SiteIcon name="pin" /><div><b>Address</b><span>Rongo, Kenya</span></div></div>
             <iframe
               className="contact-map"
               title="Konuko Foundation location at Konuko Homestead"
-              src="https://www.google.com/maps?q=-0.6992548,34.6279423&z=16&output=embed"
+              src="https://www.google.com/maps?q=-0.6992548,34.6279423&z=16&t=k&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
             <a href="https://maps.app.goo.gl/YXTdTzHzd46X7mMy8" target="_blank" rel="noopener noreferrer">
-              View location on Google Maps ↗
+              View location on Google Maps <span aria-hidden="true">↗</span>
             </a>
           </aside>
         </div>

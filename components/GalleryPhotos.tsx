@@ -16,7 +16,7 @@ export function GalleryPhotos({ photos }: { photos: GalleryPhoto[] }) {
   const [category, setCategory] = useState('All')
   const items = category === 'All' ? photos : photos.filter(photo => photo.category === category)
 
-  if (!photos.length) return <p className="gallery-empty">Coming Soon!</p>
+  if (!photos.length) return <div className="empty-state"><span className="eyebrow">Life in our community</span><h3>A window into our work.</h3><p>Photos from our programs, events and community will be shared here. Check back for new moments.</p></div>
 
   return (
     <>
@@ -38,7 +38,7 @@ export function GalleryPhotos({ photos }: { photos: GalleryPhoto[] }) {
             </figure>
           ))}
         </div>
-      ) : <p className="gallery-empty">Coming Soon!</p>}
+      ) : <p className="gallery-empty" role="status">No photos in this category yet. Choose another category to explore.</p>}
     </>
   )
 }

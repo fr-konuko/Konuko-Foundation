@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/SiteIcon'
 import Link from 'next/link'
 
 export type StoryCardData = {
@@ -19,11 +20,12 @@ export function StoryCard({ story }: { story: StoryCardData }) {
       <div className="story-card-image">
         {story.imageUrl && <img src={story.imageUrl} alt={story.personName || story.title} />}
         <span className="story-person">
-          {story.personName || story.title}{story.age !== undefined ? `, ${story.age}` : ''}
+          {story.personName || story.title}{typeof story.age === 'number' ? `, ${story.age}` : ''}
         </span>
       </div>
       <div className="story-card-body">
-        {story.location && <span className="story-place">📍 {story.location}</span>}
+        <h3><Link href={`/stories/${encodeURIComponent(storyPath)}`}>{story.title}</Link></h3>
+        {story.location && <span className="story-place"><SiteIcon name="pin" size={16} /> {story.location}</span>}
         {story.summary && <p>{story.summary}</p>}
         <Link className="story-learn-more" href={`/stories/${encodeURIComponent(storyPath)}`}>
           Read more

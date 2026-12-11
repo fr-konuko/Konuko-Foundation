@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/SiteIcon'
 import { notFound } from 'next/navigation'
 import { PageHero } from '@/components/PageHero'
 import { getSanityClient } from '@/sanity/lib/client'
@@ -31,7 +32,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <PageHero
-        eyebrow={story.location ? `📍 ${story.location}` : 'REAL STORY'}
+        eyebrow={story.location ? <><SiteIcon name="pin" size={16} />{story.location}</> : 'REAL STORY'}
         title={story.title}
         intro={[story.personName, story.age !== undefined ? `${story.age} years old` : '']
           .filter(Boolean)

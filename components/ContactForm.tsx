@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 
-export function ContactForm() {
+export function ContactForm({ defaultSubject = 'General Inquiry' }: { defaultSubject?: string }) {
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
   const [failed, setFailed] = useState(false)
@@ -35,7 +35,7 @@ export function ContactForm() {
     <form className="contact-form" onSubmit={submit}>
       <label>Full Name<input name="name" placeholder="Your name" maxLength={200} required /></label>
       <label>Email<input name="email" type="email" placeholder="you@example.com" maxLength={254} required /></label>
-      <label>Subject<select name="subject" required>
+      <label>Subject<select name="subject" defaultValue={defaultSubject} required>
         <option>General Inquiry</option>
         <option>Partnership</option>
         <option>Volunteer</option>
@@ -44,7 +44,7 @@ export function ContactForm() {
       </select></label>
       <label>Message<textarea name="message" rows={6} placeholder="Your message here..." maxLength={5000} required /></label>
       <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
-      <button className="btn btn-primary" type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send Message →'}</button>
+      <button className="btn btn-primary" type="submit" disabled={pending}>{pending ? 'Sending…' : <>Send Message <span aria-hidden="true">→</span></>}</button>
       <p role={failed ? 'alert' : 'status'} aria-live="polite">{message}</p>
     </form>
   )

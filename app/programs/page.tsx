@@ -1,35 +1,12 @@
 import { ProgramIcon } from '@/components/ProgramIcon'
 import Link from 'next/link'
 import { PageHero } from '@/components/PageHero'
-import { programs as referencePrograms } from '@/data/site'
-import { getSanityClient } from '@/sanity/lib/client'
-import { PROGRAMS_QUERY } from '@/sanity/lib/queries'
+import { getPrograms, programPath } from '@/lib/programs'
 
 export const revalidate = 60
 
-type Program = {
-  _id: string
-  title: string
-  summary?: string
-  imageUrl?: string
-}
-
-const icons = ['📚', '🎓', '💻', '🌱']
-
 export default async function ProgramsPage() {
-  const client = getSanityClient()
-  const sanityPrograms: Program[] = client
-    ? await client.fetch(PROGRAMS_QUERY, {}, { next: { revalidate: 60 } })
-    : []
-  const programs = sanityPrograms.length
-    ? sanityPrograms.map((program, index) => ({
-        key: program._id,
-        title: program.title,
-        icon: icons[index % icons.length],
-        image: program.imageUrl || referencePrograms[index % referencePrograms.length].image,
-        text: program.summary || referencePrograms[index % referencePrograms.length].text,
-      }))
-    : referencePrograms.map((program) => ({ ...program, key: program.title }))
+  const programs = await getPrograms()
 
   return (
     <>
@@ -40,15 +17,17 @@ export default async function ProgramsPage() {
       />
       <section className="section">
         <div className="container">
-          <div className="grid four">
+          <div className="grid programs-grid">
             {programs.map((program) => (
               <article className="card program-card" key={program.key}>
                 <img src={program.image} alt="" />
                 <div className="card-body">
-                  <ProgramIcon title={program.title} />
-                  <h3>{program.title}</h3>
+                  <div className="program-heading">
+                    <ProgramIcon title={program.title} />
+                    <h3><Link href={programPath(program)}>{program.title}</Link></h3>
+                  </div>
                   <p>{program.text}</p>
-                  <Link className="text-link" href="/donate">Learn more →</Link>
+                  <Link className="text-link" href={programPath(program)} aria-label={`Explore ${program.title}`}>Explore program <span aria-hidden="true">↗</span></Link>
                 </div>
               </article>
             ))}

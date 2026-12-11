@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react'
+
 type PageHeroProps = {
-  eyebrow: string
+  eyebrow: ReactNode
   title: string
   intro?: string
   dark?: boolean
@@ -10,7 +12,7 @@ export function PageHero({ eyebrow, title, intro, dark = true, narrow = true }: 
   return (
     <section className={`page-hero${dark ? ' dark' : ''}`}>
       <div className={`container${narrow ? ' narrow' : ''}`}>
-        <span className="eyebrow">● {eyebrow}</span>
+        <span className="eyebrow">{eyebrow}</span>
         <h1>{title}</h1>
         {intro && <p>{intro}</p>}
       </div>

@@ -3,11 +3,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const links = [
-  ['Home', '/'],
   ['About', '/about'],
+  ['Our work', '/programs'],
+  ['Impact', '/impact'],
   ['Volunteer', '/volunteer'],
   ['Gallery', '/gallery'],
   ['Publications', '/publications'],
@@ -17,6 +18,18 @@ const links = [
 export function Header() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    if (menuOpen) document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
 
   return (
     <header className="site-header">
@@ -38,13 +51,15 @@ export function Header() {
               key={href}
               href={href}
               className={pathname === href ? 'active' : ''}
+              aria-current={pathname === href ? 'page' : undefined}
             >
               {label}
             </Link>
           ))}
         </nav>
-        <Link href="/donate" className="btn btn-primary nav-donate">Donate Now</Link>
+        <Link href="/donate" className="btn btn-primary nav-donate">Make a difference <span aria-hidden="true">↗</span></Link>
         <button
+          ref={toggleRef}
           type="button"
           className="v2-menu-toggle"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -60,7 +75,7 @@ export function Header() {
       {menuOpen && (
         <nav id="v2-mobile-navigation" className="v2-mobile-navigation" aria-label="Mobile navigation">
           {links.map(([label, href]) => (
-            <Link key={href} href={href} onClick={() => setMenuOpen(false)}>
+            <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
               {label}
             </Link>
           ))}

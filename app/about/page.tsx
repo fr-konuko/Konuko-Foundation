@@ -2,6 +2,7 @@ import CTA from '@/components/CTA'
 import Link from 'next/link'
 import { ValueIcon } from '@/components/ValueIcon'
 import { PageHero } from '@/components/PageHero'
+import { FounderPortrait } from '@/components/FounderPortrait'
 import { getSanityClient } from '@/sanity/lib/client'
 import { FOUNDERS_QUERY, SITE_SETTINGS_QUERY } from '@/sanity/lib/queries'
 
@@ -63,7 +64,7 @@ export default async function AboutPage() {
         intro="Konuko Foundation exists to create practical opportunities for young people and communities through education, skills and support."
       />
 
-      <section className="section pt0">
+      <section className="section pt0 about-image-section">
         <div className="container">
           <img
             className="wide-image"
@@ -79,51 +80,50 @@ export default async function AboutPage() {
           <h2>Values &amp; Vision</h2>
           <div className="grid four values-grid">
             <div className="soft-card">
-              <ValueIcon name="mission" /><h3>Our Mission</h3>
+              <div className="program-heading"><ValueIcon name="mission" /><h3>Our Mission</h3></div>
               <p>{settings?.mission || 'Equip learners and communities with practical opportunities to build better futures.'}</p>
             </div>
             <div className="soft-card">
-              <ValueIcon name="vision" /><h3>Our Vision</h3>
+              <div className="program-heading"><ValueIcon name="vision" /><h3>Our Vision</h3></div>
               <p>A future where every young person has the opportunity to learn, grow and participate.</p>
             </div>
             <div className="soft-card">
-              <ValueIcon name="community" /><h3>Community First</h3>
+              <div className="program-heading"><ValueIcon name="community" /><h3>Community First</h3></div>
               <p>We work with communities and partners to create solutions that last.</p>
             </div>
             <div className="soft-card">
-              <ValueIcon name="accountability" /><h3>Accountability</h3>
+              <div className="program-heading"><ValueIcon name="accountability" /><h3>Accountability</h3></div>
               <p>We measure, learn and communicate openly about the impact of our work.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section founders-section" id="founders" aria-labelledby="founders-heading">
         <div className="container">
-          <span className="eyebrow">● OUR PEOPLE</span>
-          <h2>Meet the Team</h2>
+          <div className="founders-intro">
+            <span className="eyebrow">THE PEOPLE BEHIND THE PURPOSE</span>
+            <h2 id="founders-heading">Meet Our Founders</h2>
+            <p>Our founders share a commitment to creating opportunity through education, technology and community support. Get to know the people helping bring that purpose to life.</p>
+          </div>
           {founders.length > 0 ? (
-            <div className="team-row">
+            <div className="founders-grid">
               {founders.map((founder) => (
-                <article className="team-card" key={founder._id}>
-                  {founder.photoUrl ? (
-                    <img src={founder.photoUrl} alt={founder.name} />
-                  ) : (
-                    <div className="team-avatar" aria-label={founder.name}>
-                      {founder.name.trim().slice(0, 1).toUpperCase()}
-                    </div>
-                  )}
-                  <h3>{founder.name}</h3>
-                  <p>{founder.role || 'Founder'}</p>
-                  {founder.bio ? <p className="team-bio">{founder.bio}</p> : null}
-                  <Link className="team-message-link" href={`/team/${encodeURIComponent(founder._id)}`} aria-label={`Read message from ${founder.name}`}>
-                    Read message
-                  </Link>
+                <article className="founder-card" key={founder._id}>
+                  <FounderPortrait name={founder.name} photoUrl={founder.photoUrl} sizes="(max-width: 600px) 80px, 96px" />
+                  <div className="founder-card-content">
+                    <h3>{founder.name}</h3>
+                    <p className="founder-role">{founder.role || 'Founder'}</p>
+                    {founder.bio?.trim() && !/^[-–—_.\s]+$/.test(founder.bio) && <p className="founder-card-bio">{founder.bio}</p>}
+                    <Link className="founder-profile-link" href={`/team/${encodeURIComponent(founder._id)}`} aria-label={`View ${founder.name}'s profile`}>
+                      <span>View profile</span><span aria-hidden="true">↗</span>
+                    </Link>
+                  </div>
                 </article>
               ))}
             </div>
           ) : (
-            <p>Founder profiles will be shared here as they are published.</p>
+            <div className="empty-state"><h3>Our people, our purpose.</h3><p>Meet our founders here as their profiles are shared.</p></div>
           )}
         </div>
       </section>

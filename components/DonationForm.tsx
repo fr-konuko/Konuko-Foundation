@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 
 const amounts = [500, 1000, 2500, 5000, 10000]
 
@@ -9,8 +10,9 @@ export function DonationForm({ donationNote }: { donationNote?: string }) {
 
   return (
     <div className="donation-box">
-      <h2>Choose Your Impact</h2>
-      <p>One-time or monthly donation</p>
+      <span className="eyebrow">A little goes a long way</span>
+      <h2>Choose your contribution.</h2>
+      <p>Explore a suggested amount, then contact our team to arrange your support.</p>
       <div className="amounts">
         {amounts.map((option) => (
           <button
@@ -28,14 +30,8 @@ export function DonationForm({ donationNote }: { donationNote?: string }) {
         KSh {amount.toLocaleString()} can support learning materials, training or program activities.
       </div>
       {donationNote && <p>{donationNote}</p>}
-      <label>Your Name<input name="name" placeholder="Full Name" /></label>
-      <label>Email<input name="email" type="email" placeholder="Email Address" /></label>
-      <label>Phone Number<input name="phone" placeholder="+254 7XX XXX XXX" /></label>
-      <button className="btn btn-primary full" type="button">
-        Donate KSh {amount.toLocaleString()} →
-      </button>
-      <p className="small">Payment integration is not connected yet.</p>
-      <div className="payment-pills"><span>M-Pesa</span><span>Card</span><span>Bank Transfer</span></div>
+      <Link className="btn btn-primary full" href="/contact">Arrange your donation <span aria-hidden="true">↗</span></Link>
+      <p className="small">Online payments are not available yet. Our team can help with the next steps.</p>
     </div>
   )
 }

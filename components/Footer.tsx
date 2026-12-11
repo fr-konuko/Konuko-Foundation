@@ -39,6 +39,8 @@ export async function Footer() {
         <div>
           <h4>Organization</h4>
           <Link href="/about">About Us</Link>
+          <Link href="/programs">Our Programs</Link>
+          <Link href="/impact">Our Impact</Link>
           <Link href="/volunteer">Volunteer</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/donate">Donate</Link>
@@ -47,12 +49,12 @@ export async function Footer() {
           <h4>Resources</h4>
           <Link href="/publications">Publications</Link>
           <Link href="/gallery">Gallery</Link>
-          <Link href="/publications">Reports</Link>
+          <Link href="/reports">Annual Reports</Link>
         </div>
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Konuko Foundation. All rights reserved.</span>
-        <span>Privacy · Terms</span>
+        <span>Education. Opportunity. Community.</span>
       </div>
     </footer>
   )
