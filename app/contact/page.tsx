@@ -50,9 +50,12 @@ export default async function ContactPage() {
             <iframe
               className="contact-map"
               title="Konuko Foundation location at Konuko Homestead"
-              src="https://www.google.com/maps?q=-0.6992548,34.6279423&z=16&t=k&output=embed"
+              src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d670.3586406045815!2d34.631915435709665!3d-0.7015828507079638!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1sen!2sus!4v1797228892390!5m2!1sen!2sus"
+              width="600"
+              height="450"
+              style={{ border: 0 }}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
             <a href="https://maps.app.goo.gl/YXTdTzHzd46X7mMy8" target="_blank" rel="noopener noreferrer">
