@@ -23,6 +23,8 @@ type Founder = {
 }
 
 type SiteSettings = {
+  aboutStoryImageUrl?: string
+  aboutStoryImageAlt?: string
   mission?: string
   ctaTitle?: string
   ctaText?: string
@@ -68,8 +70,8 @@ export default async function AboutPage() {
         <div className="container">
           <img
             className="wide-image"
-            src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1400&q=80"
-            alt="Children smiling"
+            src={settings?.aboutStoryImageUrl || 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1400&q=80'}
+            alt={settings?.aboutStoryImageUrl ? settings.aboutStoryImageAlt?.trim() || 'Konuko Foundation community' : 'Children smiling'}
           />
         </div>
       </section>

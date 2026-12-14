@@ -3,6 +3,7 @@
 import { NextStudio } from 'next-sanity/studio'
 import config from '@/sanity.config'
 import { hasSanityConfig } from '@/sanity/env'
+import styles from './studio.module.css'
 
 export default function StudioPage() {
   if (!hasSanityConfig) {
@@ -13,5 +14,5 @@ export default function StudioPage() {
       </main>
     )
   }
-  return <div className="studio-shell"><NextStudio config={config} /></div>
+  return <div className={styles.shell}><NextStudio config={config} /></div>
 }

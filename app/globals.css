@@ -250,7 +250,7 @@ p:last-child { margin-bottom: 0; }
 .about-page .page-hero { padding-block: 40px 28px; }
 .about-page > .section { padding-block: 40px; }
 .about-page > .about-image-section { padding-block: 0 8px; }
-.about-page .wide-image { height: 260px; }
+.about-page .wide-image { height: 325px; }
 .about-page .values-grid { margin-top: 24px; }
 .about-page .values-grid > .soft-card { padding: 24px; }
 .about-page .values-grid .program-heading { gap: 12px; margin-bottom: 14px; }
@@ -437,7 +437,7 @@ input::placeholder, textarea::placeholder { color: #61718A; }
   .about-page .page-hero { padding-block: 32px 24px; }
   .about-page > .section { padding-block: 32px; }
   .about-page > .about-image-section { padding-block: 0 4px; }
-  .about-page .wide-image { height: 180px; }
+  .about-page .wide-image { height: 225px; }
   .founders-grid { grid-template-columns: 1fr; gap: 0; }
   .founders-intro { margin-bottom: 18px; }
   .founder-card { gap: 18px; padding-block: 20px; }

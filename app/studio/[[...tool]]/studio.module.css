@@ -1,0 +1,13 @@
+.shell {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: white;
+}
+
+:global(body):has(.shell) { overflow: hidden; }
+
+:global(body):has(.shell) :global(.site-header),
+:global(body):has(.shell) :global(.footer),
+:global(body):has(.shell) :global(.skip-link) { display: none; }

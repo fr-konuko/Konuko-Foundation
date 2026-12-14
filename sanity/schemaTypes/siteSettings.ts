@@ -15,9 +15,29 @@ export const siteSettingsType = defineType({
       name: 'homepage',
       title: 'Homepage',
     },
+    {
+      name: 'about',
+      title: 'About Page',
+    },
   ],
 
   fields: [
+    defineField({
+      name: 'aboutStoryImage',
+      title: 'Our Story photo',
+      description: 'The first wide photo below Our Story on the About page.',
+      type: 'image',
+      group: 'about',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Image description',
+          description: 'Describe what is in the photo for people using screen readers.',
+          type: 'string',
+        }),
+      ],
+    }),
     defineField({
       name: 'mission',
       title: 'Mission statement',

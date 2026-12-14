@@ -87,6 +87,8 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     email,
     phone,
     donationNote,
+    "aboutStoryImageUrl": aboutStoryImage.asset->url,
+    "aboutStoryImageAlt": aboutStoryImage.alt,
 
     heroTitle,
     heroText,
