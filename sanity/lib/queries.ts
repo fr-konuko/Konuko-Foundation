@@ -22,11 +22,14 @@ export const PROGRAMS_QUERY = defineQuery(`
 `)
 
 export const REPORTS_QUERY = defineQuery(`
-  *[_type == "annualReport"] | order(year desc) {
+  *[_type == "annualReport"] | order(year desc, _updatedAt desc) {
     _id,
     title,
     year,
     summary,
+    "reportType": coalesce(reportType, "annual"),
+    quarter,
+    "coverUrl": cover.asset->url,
     "fileUrl": select(reportFile.asset->mimeType == "application/pdf" => reportFile.asset->url)
   }
 `)

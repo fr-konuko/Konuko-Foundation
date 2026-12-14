@@ -1,72 +1,60 @@
-import { SiteIcon } from '@/components/SiteIcon'
 import Link from 'next/link'
-import { PageHero } from '@/components/PageHero'
-import { getSanityClient } from '@/sanity/lib/client'
-import { REPORTS_QUERY } from '@/sanity/lib/queries'
-
-export const revalidate = 60
+import Image from 'next/image'
+import { getPublicationGroups } from '@/lib/publications'
+import styles from './publications.module.css'
 
 export const metadata = { title: 'Publications' }
-
-type Report = {
-  _id: string
-  title: string
-  year: number
-  summary?: string
-  fileUrl?: string
-}
+export const revalidate = 60
 
 export default async function PublicationsPage() {
-  const client = getSanityClient()
-  const reports: Report[] = client
-    ? await client.fetch(REPORTS_QUERY, {}, { next: { revalidate: 60 } })
-    : []
-
+  const { groups, unavailable } = await getPublicationGroups()
   return (
-    <>
-      <PageHero
-        dark={false}
-        eyebrow="REPORTS & DOCUMENTS"
-        title="Publications"
-        intro="We believe in clear, responsible reporting. Every contribution should be traceable to real work and measurable impact."
-      />
-      <section className="section">
-        <div className="container">
-          <span className="eyebrow">● DOCUMENTS</span>
-          <h2>Our work, openly shared.</h2>
-          <p>Explore our published reports and updates.</p>
-          <div className="report-list">
-            {reports.length > 0 ? reports.map((report) => (
-              <article className="report-row" key={report._id}>
-                <div>
-                  <SiteIcon name="file" className="doc-icon" />
-                  <div>
-                    <h3>{report.title}</h3>
-                    <p>{report.summary || `PDF · ${report.year}`}</p>
+    <div className={styles.page}>
+      <section className={styles.hero}>
+        <div className="container"><h1>Reports</h1></div>
+      </section>
+      <div className={`container ${styles.library}`}>
+        {unavailable && <p className={styles.previewNote} role="status">Report downloads are temporarily unavailable. Please try again shortly.</p>}
+        {groups.map((group) => (
+          <section className={styles.reportSection} key={group.id} aria-labelledby={`${group.id}-heading`}>
+            <h2 id={`${group.id}-heading`}>{group.title}</h2>
+            <div className={styles.reportGrid}>
+              {group.reports.map((report) => (
+                <article className={styles.reportCard} key={report.id}>
+                  <div className={`${styles.cover} ${group.id === 'insider' ? styles.insiderCover : ''}`} aria-hidden="true">
+                    {report.coverUrl ? (
+                      <Image className={styles.coverImage} src={report.coverUrl} alt="" fill sizes="(max-width: 600px) calc(100vw - 44px), (max-width: 900px) 50vw, 400px" />
+                    ) : <>
+                    <span className={styles.brand}>KONUKO FOUNDATION</span>
+                    <div>
+                      <span className={styles.coverType}>{report.type}</span>
+                      <strong>{report.year}</strong>
+                      {report.quarter && <span className={styles.quarter}>{report.quarter}</span>}
+                    </div>
+                    <span className={styles.coverFootnote}>Community. Opportunity. Impact.</span>
+                    </>}
                   </div>
-                </div>
-                {report.fileUrl ? (
-                  <a className="btn btn-outline" href={report.fileUrl} target="_blank" rel="noreferrer">
-                    <span aria-hidden="true">↓</span> Download
-                  </a>
-                ) : <span className="muted">Coming soon</span>}
-              </article>
-            )) : (
-              <div className="empty-state"><span className="eyebrow">Reports & updates</span><h3>Good work deserves a clear account.</h3><p>Reports will be available here as they are published. For information about our work, please get in touch.</p><Link className="text-link" href="/contact">Contact our team <span aria-hidden="true">↗</span></Link></div>
-            )}
-          </div>
-        </div>
-      </section>
-      <section className="cta">
+                  <h3>{report.title}</h3>
+                  {report.fileUrl ? (
+                    <a className={styles.pdfLink} href={report.fileUrl} target="_blank" rel="noopener noreferrer" aria-label={`View PDF: ${report.title} (opens in a new tab)`}>View PDF</a>
+                  ) : (
+                    <div className={styles.pendingDownload}>
+                      <button className={styles.pdfLink} type="button" disabled aria-label={`View PDF: ${report.title} — coming soon`}>View PDF</button>
+                      <span>Coming soon</span>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <section className={styles.support}>
         <div className="container">
-          <h2>Your Support Creates Lasting Impact</h2>
-          <p>We are committed to transparent, measurable and responsible use of every contribution.</p>
-          <div className="button-row">
-            <Link className="btn btn-donate" href="/donate">Donate Now</Link>
-            <Link className="btn btn-outline-light" href="/impact">Explore Our Impact</Link>
-          </div>
+          <h2>When communities lead, opportunity grows.</h2>
+          <Link className="btn btn-donate" href="/donate">Support Konuko</Link>
         </div>
       </section>
-    </>
+    </div>
   )
 }

@@ -58,9 +58,6 @@ export default async function ContactPage() {
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
-            <a href="https://maps.app.goo.gl/UvGX7i4i3wN6HQcf8" target="_blank" rel="noopener noreferrer">
-              View location on Google Maps <span aria-hidden="true">↗</span>
-            </a>
           </aside>
         </div>
       </section>

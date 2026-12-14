@@ -13,7 +13,10 @@ type SiteSettings = {
 export async function Footer() {
   const client = getSanityClient()
   const settings: SiteSettings | null = client
-    ? await client.fetch(SITE_SETTINGS_QUERY, {}, { next: { revalidate: 60 } })
+    ? await client.fetch(SITE_SETTINGS_QUERY, {}, { next: { revalidate: 60 } }).catch(() => {
+        console.warn('Unable to load footer settings; using site defaults.')
+        return null
+      })
     : null
   const email = getSafeEmail(settings?.email)
   const phone = getSafePhone(settings?.phone)
