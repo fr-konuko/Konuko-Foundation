@@ -30,7 +30,7 @@ export function DonationForm({ donationNote }: { donationNote?: string }) {
         KSh {amount.toLocaleString()} can support learning materials, training or program activities.
       </div>
       {donationNote && <p>{donationNote}</p>}
-      <Link className="btn btn-primary full" href="/contact">Arrange your donation <span aria-hidden="true">↗</span></Link>
+      <Link className="btn btn-donate full" href="/contact">Arrange your donation <span aria-hidden="true">↗</span></Link>
       <p className="small">Online payments are not available yet. Our team can help with the next steps.</p>
     </div>
   )

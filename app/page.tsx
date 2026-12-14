@@ -58,7 +58,7 @@ export default async function Home() {
             )}
             <p>{heroText || 'We equip young people and underserved communities with education, practical skills and opportunities to build stronger futures.'}</p>
             <div className="button-row">
-              <Link className="btn btn-primary" href="/donate">Help create opportunity <span aria-hidden="true">↗</span></Link>
+              <Link className="btn btn-donate" href="/donate">Help create opportunity <span aria-hidden="true">↗</span></Link>
               <Link className="btn btn-outline" href="/programs">Explore our work <span aria-hidden="true">→</span></Link>
             </div>
             <div className="hero-footnote"><span aria-hidden="true">✳</span> Education opens doors. Together, we can open more.</div>

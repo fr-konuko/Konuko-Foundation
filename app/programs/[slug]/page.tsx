@@ -43,7 +43,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
             <p>Your time, skills or resources can help create opportunity. Contact our team to discuss how you can support {program.title.toLowerCase()}.</p>
             <div className="button-row">
               <Link className="btn btn-primary" href="/contact">Get involved <span aria-hidden="true">↗</span></Link>
-              <Link className="btn btn-outline" href="/donate">Support this program <span aria-hidden="true">↗</span></Link>
+              <Link className="btn btn-donate" href="/donate">Support this program <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
           {otherPrograms.length > 0 && (

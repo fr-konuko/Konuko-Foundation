@@ -62,7 +62,7 @@ export default async function PublicationsPage() {
           <h2>Your Support Creates Lasting Impact</h2>
           <p>We are committed to transparent, measurable and responsible use of every contribution.</p>
           <div className="button-row">
-            <Link className="btn btn-light" href="/donate">Donate Now</Link>
+            <Link className="btn btn-donate" href="/donate">Donate Now</Link>
             <Link className="btn btn-outline-light" href="/impact">Explore Our Impact</Link>
           </div>
         </div>

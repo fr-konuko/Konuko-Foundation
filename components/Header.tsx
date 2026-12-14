@@ -57,7 +57,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/donate" className="btn btn-primary nav-donate">Make a difference <span aria-hidden="true">↗</span></Link>
+        <Link href="/donate" className="btn btn-donate nav-donate">Donate</Link>
         <button
           ref={toggleRef}
           type="button"
@@ -79,7 +79,7 @@ export function Header() {
               {label}
             </Link>
           ))}
-          <Link href="/donate" onClick={() => setMenuOpen(false)}>Donate Now</Link>
+          <Link href="/donate" className="btn btn-donate" onClick={() => setMenuOpen(false)}>Donate Now</Link>
         </nav>
       )}
     </header>
