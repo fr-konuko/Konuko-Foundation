@@ -32,7 +32,7 @@ export default async function ImpactPage() {
       }))
     : fallbackStats.map(([value, label, description]) => ({ key: label, value, label, description }))
   return (
-    <>
+    <div className="impact-page">
       <PageHero
         eyebrow="OUR IMPACT"
         title="Measurable Change"
@@ -67,6 +67,6 @@ export default async function ImpactPage() {
         </div>
       </section>
       <CTA />
-    </>
+    </div>
   )
 }

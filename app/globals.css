@@ -198,6 +198,14 @@ p:last-child { margin-bottom: 0; }
 .page-hero.dark { background: var(--primary); color: white; border: 0; }
 .page-hero.dark .eyebrow { color: var(--accent); }
 .page-hero.dark p { color: var(--on-primary); }
+.impact-page > .page-hero { padding-block: 40px 24px; }
+.impact-page > .page-hero p { margin-bottom: 0; }
+.impact-page > .section { padding-block: 40px; }
+.impact-page > .impact-section { padding-block: 12px 32px; }
+.impact-page .impact-grid { padding-top: 24px; }
+.impact-page .section-head { margin-bottom: 20px; }
+.impact-page .story-empty { margin: 0; padding: 24px; }
+.impact-page > .cta { padding-block: 40px; }
 .wide-image { width: 100%; height: 440px; object-fit: cover; border-radius: 0 0 8px 8px; }
 .soft-card, .role-card, .impact-card { border: 1px solid var(--line); background: white; padding: 30px; border-radius: 6px; }
 .soft-card p, .role-card p, .impact-card p { font-size: .85rem; }
@@ -450,4 +458,11 @@ input::placeholder, textarea::placeholder { color: #61718A; }
   .footer-bottom { margin-top: 35px; flex-direction: column; gap: 10px; }
 }
 @media (max-width: 370px) { .nav-donate { display: none; } .v2-menu-toggle { margin-left: auto; } }
+@media (max-width: 600px) {
+  .impact-page > .page-hero { padding-block: 32px 20px; }
+  .impact-page > .section, .impact-page > .cta { padding-block: 32px; }
+  .impact-page > .impact-section { padding-block: 8px 28px; }
+  .impact-page .impact-grid { padding-top: 20px; row-gap: 24px; }
+  .impact-page .story-empty { padding: 20px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
