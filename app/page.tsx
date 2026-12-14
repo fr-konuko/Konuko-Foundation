@@ -1,6 +1,9 @@
 import { ProgramIcon } from '@/components/ProgramIcon'
 import Link from 'next/link'
 import CTA from '@/components/CTA'
+import { CountUp } from '@/components/CountUp'
+import type { CSSProperties } from 'react'
+import styles from './home.module.css'
 import { StoryCard, type StoryCardData } from '@/components/StoryCard'
 import { impactStats as referenceStats } from '@/data/site'
 import { getPrograms, programPath } from '@/lib/programs'
@@ -46,7 +49,8 @@ export default async function Home() {
     ? statistics.map((stat) => [stat.value, stat.label, stat.description || 'Across our programs'] as const)
     : referenceStats
   return (
-    <main>
+    <main className={styles.home}>
+      <div className={styles.opening}>
       <section className="hero">
         <div className="container hero-layout">
           <div className="hero-content">
@@ -61,7 +65,6 @@ export default async function Home() {
               <Link className="btn btn-donate" href="/donate">Help create opportunity <span aria-hidden="true">↗</span></Link>
               <Link className="btn btn-outline" href="/programs">Explore our work <span aria-hidden="true">→</span></Link>
             </div>
-            <div className="hero-footnote"><span aria-hidden="true">✳</span> Education opens doors. Together, we can open more.</div>
           </div>
           <div className="hero-visual">
             <img src={heroImage} alt="Young people at the heart of our mission" fetchPriority="high" />
@@ -70,13 +73,14 @@ export default async function Home() {
         </div>
       </section>
       <section className="stats-strip" aria-label="Our impact at a glance">
-        <div className="container stats-strip-inner">
+        <div className="container stats-strip-inner" style={{ '--stats-count': Math.min(displayedStats.length, 4) } as CSSProperties}>
           <div className="stats-intro"><span className="eyebrow">Together, we make</span><h2>A real difference.</h2></div>
           {displayedStats.slice(0, 4).map(([value, label]) => (
-            <div className="strip-stat" key={label}><strong>{value}</strong><span>{label}</span></div>
+            <div className="strip-stat" key={label}><CountUp value={value} /><span>{label}</span></div>
           ))}
         </div>
       </section>
+      </div>
 
       <section className="section" id="programs">
         <div className="container">
