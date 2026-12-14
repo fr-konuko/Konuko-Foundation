@@ -44,7 +44,7 @@ export function ContactForm({ defaultSubject = 'General Inquiry' }: { defaultSub
       </select></label>
       <label>Message<textarea name="message" rows={6} placeholder="Your message here..." maxLength={5000} required /></label>
       <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
-      <button className="btn btn-primary" type="submit" disabled={pending}>{pending ? 'Sending…' : <>Send Message <span aria-hidden="true">→</span></>}</button>
+      <button className="btn btn-orange" type="submit" disabled={pending}>{pending ? 'Sending…' : <>Send Message <span aria-hidden="true">→</span></>}</button>
       <p role={failed ? 'alert' : 'status'} aria-live="polite">{message}</p>
     </form>
   )
