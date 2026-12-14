@@ -1,4 +1,5 @@
 import CTA from '@/components/CTA'
+import { CountUp } from '@/components/CountUp'
 import { StoryCard, type StoryCardData } from '@/components/StoryCard'
 import { PageHero } from '@/components/PageHero'
 import { impactStats as fallbackStats } from '@/data/site'
@@ -42,7 +43,7 @@ export default async function ImpactPage() {
           <div className="impact-grid">
             {displayedStats.map((stat) => (
               <div key={stat.key}>
-                <strong>{stat.value}</strong>
+                <CountUp value={stat.value} />
                 <h3>{stat.label}</h3>
                 <span>{stat.description}</span>
               </div>
